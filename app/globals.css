@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Warm Mediterranean palette */
+  --color-cream: #faf5ea;
+  --color-sand: #f1e6d2;
+  --color-parchment: #ede0c8;
+  --color-espresso: #2b1d14;
+  --color-bark: #4a3326;
+  --color-mocha: #6b5141;
+  --color-stone: #9a8470;
+  --color-terracotta: #c24a1e;
+  --color-ember: #a23a12;
+  --color-saffron: #e0a02e;
+  --color-gold: #d4942b;
+  --color-paprika: #7c2d1a;
+  --color-olive: #6b7a4f;
+  --color-olive-dark: #4f5e3a;
+
+  /* Typography */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Easing */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-terracotta);
+  color: var(--color-cream);
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-stone);
+  border-radius: 999px;
+  border: 3px solid var(--color-sand);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mocha);
+}
+
+/* A soft paper grain overlay utility */
+.bg-paper {
+  background-color: var(--color-cream);
+  background-image:
+    radial-gradient(at 12% 18%, rgba(194, 74, 30, 0.05) 0px, transparent 45%),
+    radial-gradient(at 88% 82%, rgba(224, 160, 46, 0.06) 0px, transparent 45%);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Subtle entrance helper */
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-float-up {
+  animation: float-up 0.7s var(--ease-out-soft) both;
+}
+
+/* Marquee for the top strip */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
 }
